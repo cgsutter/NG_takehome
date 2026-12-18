@@ -1,5 +1,10 @@
-/Users/carlysutter/Desktop/NG_Interview/NG_takehome/old
-/Users/carlysutter/Desktop/NG_Interview/NG_takehome/saved_models
-/Users/carlysutter/Desktop/NG_Interview/NG_takehome/investigation.ipynb
-/Users/carlysutter/Desktop/NG_Interview/National Grid  Crew Request Project.pdf
-
+../.DS_Store
+../investigation.ipynb
+../old/
+rf_best_split_test2019_val2020.joblib
+rf_best_split_test2020_val2021.joblib
+rf_best_split_test2021_val2022.joblib
+rf_best_split_test2022_val2023.joblib
+rf_best_split_test2023_val2024.joblib
+rf_best_split_test2024_val2025.joblib
+rf_best_split_test2025_val2019.joblib
