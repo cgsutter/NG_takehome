@@ -1,3 +1,14 @@
+ ../.DS_Store
+../investigation.ipynb
+../old/
+rf_best_split_test2019_val2020.joblib
+rf_best_split_test2020_val2021.joblib
+rf_best_split_test2021_val2022.joblib
+rf_best_split_test2022_val2023.joblib
+rf_best_split_test2023_val2024.joblib
+rf_best_split_test2024_val2025.joblib
+rf_best_split_test2025_val2019.joblib
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -75,6 +86,17 @@ docs/_build/
 # PyBuilder
 .pybuilder/
 target/
+
+ ../.DS_Store
+../investigation.ipynb
+../old/
+rf_best_split_test2019_val2020.joblib
+rf_best_split_test2020_val2021.joblib
+rf_best_split_test2021_val2022.joblib
+rf_best_split_test2022_val2023.joblib
+rf_best_split_test2023_val2024.joblib
+rf_best_split_test2024_val2025.joblib
+rf_best_split_test2025_val2019.joblib
 
 # Jupyter Notebook
 .ipynb_checkpoints
