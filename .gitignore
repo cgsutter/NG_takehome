@@ -1,6 +1,6 @@
- ../.DS_Store
-../investigation.ipynb
-../old/
+old/
+investigation.ipynb
+../.DS_Store
 rf_best_split_test2019_val2020.joblib
 rf_best_split_test2020_val2021.joblib
 rf_best_split_test2021_val2022.joblib
