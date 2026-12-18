@@ -1,0 +1,58 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 1. **Prompt 1 (Project goals & refactoring preferences):**\
+   > I have a project that I am working on and I have completed most of the work in an exploratory notebook. I have pieces of code in various places throughout that notebook, and I am looking to clean and organize things. In terms of organization, I want my work in scripts whcih are then called on in a main function. I will provide you with the sections of code that should be their own scripts (and let me know if you think anything should be organized differently than how I provide). Given that code will be separated out in scripts, everything will of course need to be written in functions that return things which can be called on within the main function. I think a simple config file may make sense, although maybe it is unnecessary. In terms of code cleaning, I like code that is written simply and not too complex (although I know that makes the code technically longer, I prefer the readibiity for checking and auditing the code). There are various checks built in within my code, which makes the code blocks look longer than the work actually does. If there are ways to cleanly break out checks to keep functions that do the main work "clear" of getting bogged down with checks in the code, that would be great. However, I dont want to lose checks completely, I just want code cleaned up and a bit more orderly/easy to follow. When I give you the chunks of code, there will probably be pieces in there that I do not actually need. By "need", I mean whether or not I have used it in my presentation slides. Anything that is extensive in my code that is not actually used in my presentation should be removed or at least deprioritized, but please let me know if you have any hesitations about removing something, err on the side of caution and ask me first.\
+   >\
+   > Do you think you need more information and context, or can I begin giving you my code chunks (or possibly the entire notebook) and corresponding slides? Can I give you everything at once, or do you need me to give you like just the data cleaning first, before move on to the modeling?\
+\
+2. **Prompt 2 (Slides + data cleaning script + context answers):**\
+   * *[Attached: 45-page presentation PDF and `dataclean_1.py`]*\
+   > Attached is the data cleaning code (it's in a script but it holds the code and comments from my notebook)\
+   >\
+   > The slides for the entire presentation are attached (not just the data part).\
+   >\
+   > Regarding your questions: 1. The check should halt the script so that nothing gets hidden. It should also print. 2. The data comes from csvs, you will see as we read data from the data cleaning part 3. standard libraries are fine.\
+   >\
+   > Please let me know if you think youre missing anything needed.\
+\
+3. **Prompt 3 (Confirming data-prep pruning & asking about code execution):**\
+   > 3. 1. I did end up dropping the 4 feature approach, we can drop that. 2. That imputation is farther down in the code, but we should move it up to the data cleaning part. 3. yes that works. 4. yes that works. I use everything even prior to 2021 in my ML model since i dont use the outage predictions in my model. But later, just for slides 27 and 28, we look at it just to see. 5. sounds good.\
+   >\
+   > Question - should I toggle on "code execution" for this chat, since we're working in code? Please dont wrote code yet til you confirm. And then I will send you the remaining code chunks\
+\
+4. **Prompt 4 (Remaining code chunks):**\
+   * *[Attached: `modelHT_3.py`, `model_results_reports_4.py`, `datasplitting_2.py`, `data_inspectplot_1b.py`, `outagermse_1c.py`, and `plots_5.py`]*\
+   > Thanks, I am attaching all the code chunks here so you can see where everything leads.\
+   >\
+   > I would like to reemphasize that I would like the code as simple /readible as possible. The plot code in particular is super long and much is uneccesary. i think a lot of other code also appears too long, whether it's doing too stuff I no longer need or was just extra steps that arent really needed. Though I do still want checks.\
+\
+5. **Prompt 5 (Confirming baseline/bootstrap retention & output subdirectory):**\
+   > 3. 1. No keep that in there 2. I like to save intermediate files but I would like for the names of the dfs to be different so I can clearly check that this refactored code outputs things exactly the same as before. Maybe that means saving it within a diff subdir? Or how should we structure that so that we dont overwrite the current files. Those 3 files look good so far, thanks for checking.\
+\
+6. **Prompt 6 (Debugging terminal hang):**\
+   > The terminal is hanging after here: [SAVED] outputs_refactored/figures/slide_06_crew_usage_by_year.png. We should add in checks to know at what point the code is running or stuck.\
+\
+7. **Prompt 7 (Debugging `df_test_results` alignment error):**\
+   * *[Attached: traceback ending in `ValueError: [CHECK FAILED] df_test_results does not align 1-to-1 with df_master.`]*\
+   > I am getting this error: [MODEL] Training final fold 7/7: split_test2025_val2019... *[traceback]*\
+   >\
+   > Do you have any ideas or should I investigate?\
+\
+8. **Prompt 8 (Updated error with exact row count):**\
+   * *[Attached: traceback ending in `ValueError: [CHECK FAILED] df_test_results has 861 rows, expected 900.`]*\
+   > I'm getting this error. Note that I changed the Hyp Grid to 1 from eaxh param just to make the run faster while we work out the kinks *[traceback]*\
+\
+9. **Prompt 9 (Sharing `modeling.py` to find the bug):**\
+   * *[Pasted: `modeling.py`]*\
+   > Here is modeling.py\
+\
+10. **Prompt 10 (README request):**\
+    > Could you develop a very simple read me, like just a set of bullet points, that outlines what this code does?\
+\
+11. **Prompt 11 (Shorter README + AI disclaimer):**\
+    > Could you make that even briefer? Also add a disclaimer that it was written with help of AI (gemini)}

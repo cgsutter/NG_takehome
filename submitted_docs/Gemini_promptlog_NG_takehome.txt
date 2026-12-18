@@ -1,0 +1,225 @@
+1. I have a dataframe that contains columns storm_id, vendor, lead_hours, whcih are the unique identifiers of a row. I have confirmed that there are no duplicate rows in the dataframe. The df contains weather forecast columns: fcst_wind_gust_mph	fcst_snowfall_in	fcst_rainfall_in	fcst_low_temp_f
+
+I have also confirmed that the df does not contain any nans.
+
+I want to  ensemble the weather features across the 3 vendors. Most storms have weather variabls from all 3 models, but some storms may be missing info from one or two vendors, in which case, we should just ensemble the two (or one) vendor provided. Can you provide code that does that? please let me know if you are missing any context or have questions.
+
+---
+
+2. Thanks. I was considering building a model to try to identify which forecast vendor was best, "best" being closest to what actually happened. However, for the sake of time, I was leaning toward doing ensembling as there are other aspects of the work I need to focus more time on. However, could you provide a few possible methods of developing a "find the best vendor" model? I have the observational data that ties to what actually ended up happening.
+
+---
+
+3. I'm going to pivot away from a weather bias model for now. Could you help write some simple code that takes the 4 weather forecast variables (4, whcih are in columns) from each vendor and splits them into their own columns, so that there is one row per storm?
+
+---
+
+4. I should have mentioned that I have already subsetted the data to only Fh 48 rows, so pivoting by lead hours is not relevant, and lead hours will not relevant for any other future steps in this project.
+
+---
+
+5. I am moving on to developing a model. First I need to split the data into training, validation, and testing. I would like to have 2025 data be the one test dataset. Then, with the remaining data, i want the folds to be separated by year. And then splitting wise, I want to use 4-fold CV where one fold is the validation data. For example, split1 has 2021 as val, and the remaining 2022 through 2024 are training. Split 2 has 2022 as val, etc.
+
+We dont need to discuss this code yet, but to provide you with context of where this is going so that we can figure out the best way to organize the data. Ultimately what we will do is train random forests of various hyperparameters using the training data, and evaluating them with the val dataset. It will be a regression random forest with RMSE as the metric to ultimately select the best model. So for each set of hyperparams, we will train 4 different models and aggregate RMSE across all observations (so a global average, not an average of 4 RMSEs), and will log the results from that hyperparameter in a csv. Then I will select the model that has the lowest RMSE across all hyperparameters, and at that point I will retrain the model (since there is no need to save all model details for each model, only for the selected one) of the best one and evaluate it on the test dataset (and all data at that point,  since I will want to run summaries and plots for all splits).
+
+I am providing that context so we can think about the best way to organize the data and splitting. In past projects, I have saved out 4 CSVs with a "split" col where the right observation rows are designated as train, val, test, as weve discussed. I would lean toward doing it that way as I have done that in the past, but if there is an even easier/smoother way that will make trainign the RFs really simple, please let me know. Code-wise, I tend to prefer the code-base to be more explicit, even if it's not the most "efficient" in terms of lines of code, I like it to be easy to follow so that I can go through and easily check and adjust things.
+
+Let me know if you need more context or have questuions.
+
+---
+
+6. I have already merged all the datasets and cleaned the data (dealing with any nans/duplicates) so the data should already be ready to use. The final df is named df_final_use and has these columns of interest:
+
+'storm_year '(for splitting)
+These are all the forecast data cols which will be inputs to my model: 'fcst_wind_gust_mph_A', 'fcst_wind_gust_mph_B',
+       'fcst_wind_gust_mph_C', 'fcst_snowfall_in_A', 'fcst_snowfall_in_B',
+       'fcst_snowfall_in_C', 'fcst_rainfall_in_A', 'fcst_rainfall_in_B',
+       'fcst_rainfall_in_C', 'fcst_low_temp_f_A', 'fcst_low_temp_f_B',
+       'fcst_low_temp_f_C'
+Also as inputs to the model will be the 'territory' column (just two locations, NY and NE), and the storm type column, 'storm_type' column
+
+'peak_customers_out' column is the output I am trying to predict.
+
+And yes, there are roughly an even number of storm types per year.
+
+I think we could carry along all columns in the df just for easy reference later.
+
+I like option 1 for the data management, so we will proceed that way.
+
+---
+
+7. These are the storm types: nor'easter  snow  thunderstorm  wind  wintry_mix
+
+I have checked the resulting dataframe from the code you provided and it checks correctly with the original data frame and the year-wise fold splitting that I wanted.
+
+As for the hyperparameter grid, I would like to adjust the hyperparameters for what is reasonable given the dataset size and task (regression). I'd like to try three different values for each of the hyperparameters: max_depth, max_features, min_samples_leaf. The size of teh entire dataset (all folds) is only 639. We have 14  input variables (12 weather, 1 location, 1 storm type), and one continuous output, and we'll use RMSE. I am aiming to keep the hyperparameter grid small for now, but let me know if you think it is too small (3 choices per hyperparam). Additionally, please let me know what you believe reasonable choices are for the three values per hyperparameter.
+
+A reminder to let me know if you need more context or have questions about naything.
+
+---
+
+8. Thanks for calling out the 4 per-year RMSEs issue, we'll need to remember that.
+I am considering whetehr I need to keep the storm type in there. Presumably the weather captures that information, and possibly they don't know  teh storm type til after the fact.
+
+Otherwise, those grid values look good. Can you proceed with the code to create the hyperparameter grid and train and evaluate the models using our data split weve already created?
+
+---
+
+9. Thanks I would like to drop storm type altogether, so please provide the updated code without that toggle.
+
+Also please provide the chunks one at a time because I am going to validate each chunk and will ask for clarification/chages if need be, so let's go through it sequentially rather than the entire full code base.
+
+---
+
+10. Looks good, ready for the next chunk
+
+---
+
+11. there are some nan values for the different forecast columns (e.g., not every storm id has forecasts from all 3 models). I would like to keep using the different models split out, but is there a way to deal with the nans in a smart way that does not break the model (e.g., 999s may not work).
+
+---
+
+12. Thanks there are 0 for all three vendors missing. Could you also provide code to split out by year and by storm type? I want to make sure it's not something systematic like vendor b never provides noreaster preds.
+
+---
+
+13. I would like to move foreard with 1. Same-Storm Cross-Vendor Mean Imputation (Best Default).  Could you provide code for that? and then I will proceed with the chunk I was on.
+
+---
+
+14. That 2b code seems quite complicated at a glance. Couldnt we just take the mean of the 3 vendors across each weather variable (the mean will ignore nans), and use those in cases where there are nans? Or is that what you did?
+
+---
+
+15. Just for tracking purposes, can we add a column to the dataframe, "impute_vendor", which logs which vendors have imputed values (since the vendor was missing). E.g., if vendor B was missing, that entry would have "B".
+
+---
+
+16. This all looks good. Ready for chunk 3.
+
+---
+
+17. All set, ready for chunk 4
+
+---
+
+18. Could you re-write that code a bit more intuitively? More specifically,  I dont like the oof work embedded in the loops of hyperparams and splits.
+
+---
+
+19. Ready for chunk 5
+
+---
+
+20. I changed the problem to predict a different output "external_crews_total" and also added two more years of data in 2019 and 2020 (since im not using outage prediction data in this model). I made all those updates myslef nothing for you to do, just noting it for your context moving forward.
+
+Here are the performance outputs:
+Saved 27 hyperparameter results to rf_cv_results.csv
+
+=== Top 10 hyperparameter combinations (by global_val_rmse) ===
+ rank max_depth max_features  min_samples_leaf  global_val_rmse  rmse_val2019  rmse_val2020  rmse_val2021  rmse_val2022  rmse_val2023  rmse_val2024  mean_train_rmse  train_val_gap
+    1      None          0.5                10            129.6         165.8          83.3          98.9         139.2         100.9         164.5            110.8           18.9
+    2         5          0.5                10            129.7         166.0          83.0          98.7         139.9         100.1         164.7            111.6           18.1
+    3         8          0.5                10            129.7         165.8          83.3          99.4         139.5         100.5         164.5            110.7           19.0
+    4      None         sqrt                10            130.0         167.2          82.3          93.8         143.8         101.3         163.4            113.2           16.8
+    5         8         sqrt                10            130.1         167.6          82.9          93.5         143.9         101.7         163.2            113.2           16.8
+    6         8         sqrt                 5            130.1         168.8          79.8          98.0         141.5         101.4         163.3            100.6           29.5
+    7         8          1.0                10            130.2         167.5          85.8         108.8         135.6         100.4         160.9            108.6           21.5
+    8      None          1.0                10            130.2         167.5          85.8         108.8         135.6         100.4         160.9            108.6           21.5
+    9         5          0.5                 5            130.2         167.3          81.5         103.6         138.4         100.9         164.3            101.4           28.8
+   10      None         sqrt                 5            130.2         170.0          80.6          97.4         141.1         100.7         163.4            100.2           30.0
+
+=== Best overall combination (lowest global_val_rmse) ===
+max_depth=None, max_features=0.5, min_samples_leaf=10 -> global_val_rmse=129.6
+
+=== Best combination within each individual validation year ===
+  rmse_val2021: rank # 5 (depth=8, feat=sqrt, leaf=10) -> 93.5
+  rmse_val2022: rank #20 (depth=None, feat=1.0, leaf=5) -> 134.3
+  rmse_val2023: rank # 2 (depth=5, feat=0.5, leaf=10) -> 100.1
+  rmse_val2024: rank # 7 (depth=8, feat=1.0, leaf=10) -> 160.9
+
+I would now like to choose the top model, run and save that model out, grab results of the test data, and summarize those results of the test data across storm type, region, etc.
+
+---
+
+21. Ready for chunk 2
+
+---
+
+22. All set for next step
+
+---
+
+23. Could you make a box plot of the errors or some way to visualize whether the RMSE is so high due to some outliers or generally large errors across the board? Im going to consider whether to make a new model as the RMSE seems high relative to the scale of the raw values themselves, but I will investigate that more too. Any adidtional ideas you have to assess the model in more detail would be great.
+
+---
+
+24. I would like to take a step back into modeling steps a bit. Given that there are outliers (let's make a box plot of the crews needed by year, using the main dataframe), I think using absolute error would have been a better choice than RMSE. I will provide my code and ask you to update the necessary parts accordingly. Additionally, could you also write code that plots validation data (for one final model that I train?
+
+---
+
+25. (Attached files: data_spl…ng_code.rtf, final_mo…results.rtf, train_model.rtf)
+
+Could you adjust the box plots code to print the percentiles for each year near the top of the plot? And then regarding MAE vs RMSE, I want to use RMSE because not missing a major storm is important for operations. However , i would like to print the MAE alongside RMSE for reporting purposes. Lastly, I want to go back and do my data splitting differently. I no longer want just one test dataset, I want to do 6-fold CV where 2019 is test, 2020 is val, and the rest are training, then 2020 is test, 2021 is val, the rest are training, etc, so that every year ends up in the test dataset which i think is important given the relatibvely small dataset. Thus for reporting model results we will need to aggregate across 6 different test folds. I am going to provide the previous code so you can update it accordingly, but let me know if anything is missing or you need more context.
+
+---
+
+26. For part 3, answering the questions: 1) yes, I want 7 folds. 2) we shuold use RMSE for training (I just want MAE reported alongside it in final model reporting, but it should not be used for training/tuning models) 3) We should do option B as I want one single final model 4) no we wont retrain a final model on all data (I will just mention this is a next step in passing). Let me know if you need any other clarification before updating the code.
+
+---
+
+27. 1. Let's just keep it simple and not refit with train + val, incase I want to keep option open to show reporting from both. I can always mention this would be a best practice verbally. 2) let's save all files, model and predictions.  the splits are saved as df_master_splits_rotating.csv. No please send the model training and final model codes with everything in one, jsut as I sent the code for you.
+
+---
+
+28. Thanks I now want to pivot to plotting and summarizing results. I would like to start at the very top/aggregate level with everything combined, and then I will get more granular with what to show, sort of zooming into problems (e.g., 0s and high tails of predictions).
+
+Let's start with simple plots that are commonplace to show with regression models (box plots, predicted vs actual, contribution toward RMSE, things we discussed earlier). And then after having those in aggregate, break down relevant plots granularly into Test year, storm type,
+
+Another report that I want is to break model performance reporting down by uncertaintly level. I would like to extract from the RF the 10th/90th percentile across the trees which can give us indication into the uncertainty of the prediction, which is important is for operational purposes (users like a sense of uncertainty) and also for building our reporting on model perormance, if the plots show that the model performs really well for highly certain predictions, then we can show when to rely/trust the model and when to not entertain it as much (0s or high risk cases).  Note that this request may require extracing more info from the RFs that are trained/saved out, so please update that code accordingly.
+
+Let me kmow if you have questions or feel you are missing context.
+
+---
+
+29. Could you go ahead and update the script 2 to include the tree extration snippets that add the percentiles across trees ? i will rerun it now.
+
+---
+
+30. With the performance reporting by uncertainty level, could you add the n= for each of the buckets of low, med, and high and give some indication of how those bucket thresholds were determined?
+
+---
+
+31. Thanks, I will come back to the plotting code in a bit. Could you write some code that compares my model's RMSE and MAE with some baseline model that always predicts the mean? Essentially an R2 for my model. that way I can say whether my model provides meaningful difference relative to the simplest model.
+
+---
+
+32. Could you write code that creates a plot where it shows cumulative squared error contributed from the number of crews in buckets on the x axis? So like 0 -10 crews, 10-20 crews, 20-40 crews (do these in percentile buckets that make sense, though i know 0s will make up like 50% of the data so that will have to be treated separately). Let me know if my request does not make sense of if you need more info.
+
+---
+
+33. Thanks, those are what I want but thetext in parentheses below the x axes are overlapping and not readible, maybe just put the n= value.
+
+---
+
+34. Using those same crew buckets, could you make 6 subplots of the standard Actual v Predicted plot shown? Hoping that breaking it down that way will make that actual vs predicted plot more informative and pleasing to look at
+
+---
+
+35. Could you build a simple pie chart that shows what makeup the top crew_bucket has in terms of storm type break down?
+
+---
+
+36. Could you remove the NZ P90 label to match how I did in the other plots with just n=
+
+---
+
+37. Could you write code to create a simple plot from the storms dataset that plots # crews requested vs hours to 95% restore?
+
+---
+
+38. Could you provide code for model plots broken down by region (similar to what we have done previously like by storm year or storm type)
+
+---
+
+39. I want to test whether the outage prediction model has trouble with the same types of observations as my crew request model. Could you summarize and provide RMSE and MAE plots for the outage prediction model's predicted outages compared to the outages in the storm dataset? Note that we will need to subset to 2021 and beyond since there is no outage pred model prior to 2021. Let me know if you need more info.
